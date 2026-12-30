@@ -1,0 +1,145 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 9vh;
+}
+
+.auth-wall {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: clamp(32px, 6vw, 96px);
+  min-height: 0;
+  padding: 0 clamp(32px, 9vw, 150px);
+}
+
+.auth-shelf {
+  display: flex;
+  align-items: flex-end;
+  perspective: 1400px;
+}
+
+.auth-case {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 390px;
+  min-height: 520px;
+  padding: 30px 32px 22px;
+  border-left: 12px solid var(--blue);
+  border-radius: 3px 10px 10px 3px;
+  background: var(--surface);
+  box-shadow: 14px 0 26px -14px rgb(0 0 0 / 0.35);
+  transform-origin: left;
+  animation: open-case 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes open-case {
+  from {
+    transform: rotateY(-78deg);
+  }
+}
+
+.account-spine {
+  width: 52px;
+  height: 460px;
+  padding: 18px 0;
+  border: 0;
+  border-top: 12px solid var(--blue);
+  border-radius: 4px 4px 0 0;
+  background: var(--smoke);
+  box-shadow: inset 5px 0 5px -3px rgb(255 255 255 / 0.28), inset -6px 0 7px -4px rgb(0 0 0 / 0.5);
+  color: #fff;
+  transition: height 180ms ease-out;
+}
+
+.account-spine:hover,
+.account-spine[aria-pressed='true'] {
+  height: 476px;
+}
+
+.account-spine span {
+  overflow: hidden;
+  max-height: 100%;
+  font-size: 1.3rem;
+  font-stretch: 80%;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form h1 {
+  margin-bottom: 6px;
+  font-size: 1.9rem;
+}
+
+.auth-form .button {
+  min-height: 46px;
+}
+
+.labelled {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.labelled .field,
+.labelled .hint {
+  font-weight: 400;
+}
+
+.password {
+  position: relative;
+}
+
+.password .field {
+  padding-right: 84px;
+}
+
+.password .quiet {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+
+.form-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.auth-swap {
+  margin-top: 18px;
+  color: var(--ink-soft);
+}
+
+.auth-intro {
+  display: grid;
+  gap: 16px;
+  align-self: center;
+  max-width: 440px;
+  font-size: 1.2rem;
+}
+
+.auth-wordmark {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-stretch: 125%;
+}

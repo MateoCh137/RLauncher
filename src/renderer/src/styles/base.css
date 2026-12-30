@@ -1,0 +1,287 @@
+:root {
+  --wall: #cfd9da;
+  --surface: #e6ecec;
+  --ink: #14232b;
+  --ink-soft: #40535a;
+  --line: rgb(20 35 43 / 0.2);
+  --board: #56676c;
+  --board-edge: #35454b;
+  --smoke: #363d42;
+  --blue: #1f56b8;
+  --led-ready: #0f9a58;
+  --led-waiting: #d98a00;
+  --led-stopped: #c93030;
+  --error: #a32020;
+  --accent: var(--wall);
+  --gutter: clamp(24px, 4vw, 64px);
+  --case-height: clamp(216px, 41vh, 400px);
+  --front-width: calc(var(--case-height) * 0.78);
+  color-scheme: light;
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--wall);
+}
+
+:root[data-light='off'] {
+  --wall: #18252c;
+  --surface: #263840;
+  --ink: #e8efef;
+  --ink-soft: #a5b7bc;
+  --line: rgb(232 239 239 / 0.18);
+  --board: #33464e;
+  --board-edge: #0f191e;
+  --error: #ff9d92;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  white-space: nowrap;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1,
+.wordmark,
+.auth-wordmark {
+  font-stretch: 118%;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2.3rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  font-stretch: 108%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fatal {
+  padding: var(--gutter);
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--line);
+}
+
+.button-primary {
+  padding: 0 28px;
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--ink) 84%, var(--wall));
+}
+
+.quiet,
+.link {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 550;
+}
+
+.link,
+a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.field {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid color-mix(in oklab, var(--ink) 45%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.segmented {
+  display: flex;
+  padding: 0;
+  border: 0;
+  gap: 4px;
+}
+
+.segmented label {
+  position: relative;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-weight: 550;
+}
+
+.segmented label:hover span {
+  background: var(--line);
+}
+
+.segmented input:checked + span {
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.segmented:disabled {
+  opacity: 0.6;
+}
+
+.board {
+  height: 18px;
+  background: linear-gradient(var(--board) 0 6px, var(--board-edge) 6px);
+  box-shadow: 0 22px 26px -14px rgb(0 0 0 / 0.38);
+}
+
+.led {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--led);
+  box-shadow: 0 0 9px 1px var(--led);
+}
+
+.led-ready {
+  --led: var(--led-ready);
+}
+
+.led-waiting {
+  --led: var(--led-waiting);
+}
+
+.led-stopped {
+  --led: var(--led-stopped);
+}
+
+.progress {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+}
+
+.progress ::-webkit-progress-bar {
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.progress ::-webkit-progress-value {
+  border-radius: 4px;
+  background: var(--led-ready);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

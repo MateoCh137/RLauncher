@@ -1,0 +1,19 @@
+appId: app.rlauncher.desktop
+productName: RLauncher
+files:
+  - out/**
+  - package.json
+directories:
+  buildResources: resources
+linux:
+  syncDesktopName: true
+  target: [AppImage]
+  category: Game
+  icon: resources/icon.png
+win:
+  target: [nsis]
+  icon: resources/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+publish: null
